@@ -1,0 +1,66 @@
+{
+  "model": "LogisticRegression",
+  "random_state": 42,
+  "accuracy": 0.8013,
+  "precision": 0.661,
+  "recall": 0.516,
+  "f1": 0.5796,
+  "roc_auc": 0.8451,
+  "n_test": 1409,
+  "churn_rate": 0.2654,
+  "risk_bands": {
+    "low_max": 0.2,
+    "very_high_min": 0.6,
+    "note": "WATCH spans low_max up to the operating cutoff; HIGH spans the cutoff up to very_high_min."
+  },
+  "split": {
+    "strategy": "stratified 60/20/20 train/validation/test",
+    "train_rows": 4225,
+    "validation_rows": 1409,
+    "test_rows": 1409,
+    "test_churn_rate": 0.2654
+  },
+  "threshold_selection": {
+    "selected_on": "validation only",
+    "objective": "maximize precision subject to recall >= 70%",
+    "value": 0.36,
+    "validation_metrics": {
+      "threshold": 0.36,
+      "accuracy": 0.7864,
+      "precision": 0.5809,
+      "recall": 0.7005,
+      "f1": 0.6352,
+      "tn": 846,
+      "fp": 189,
+      "fn": 112,
+      "tp": 262
+    }
+  },
+  "test_default": {
+    "threshold": 0.5,
+    "accuracy": 0.8013,
+    "precision": 0.661,
+    "recall": 0.516,
+    "f1": 0.5796,
+    "tn": 936,
+    "fp": 99,
+    "fn": 181,
+    "tp": 193
+  },
+  "test_operating": {
+    "threshold": 0.36,
+    "accuracy": 0.7771,
+    "precision": 0.5649,
+    "recall": 0.6979,
+    "f1": 0.6244,
+    "tn": 834,
+    "fp": 201,
+    "fn": 113,
+    "tp": 261
+  },
+  "average_precision": 0.6487,
+  "brier_score": 0.1366,
+  "majority_baseline_accuracy": 0.7346,
+  "feature_count_raw": 20,
+  "notes": "Default 0.50 metrics describe standard classification. The operating cutoff was selected on validation data before the final untouched test evaluation."
+}
